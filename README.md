@@ -11,7 +11,7 @@
 - PWA manifest और सीमित offline app-shell cache
 
 ## GitHub Pages प्रकाशित करना
-Repository Settings → Pages → Deploy from a branch चुनें। Branch main और folder /(root) चुनकर Save करें। संभावित URL: https://ajaysingh132.github.io/Tailor-pro360shop/
+पहली बार GitHub Pages चालू करने के लिए Repository Settings → Pages → Build and deployment → Source में **GitHub Actions** चुनें। यह एक बार का repository-admin कार्य है; connected GitHub automation को Pages site बनाने की अनुमति नहीं मिली। इसके बाद main branch पर अगला commit स्वतः deploy होगा। संभावित URL: https://ajaysingh132.github.io/Tailor-pro360shop/
 
 ## डेटाबेस और सुरक्षा
 मौजूदा Supabase प्रोजेक्ट bnwmnltegnwwdrxeeang से कनेक्शन कॉन्फ़िगर है। Frontend में केवल publishable key है; service-role key ब्राउज़र में कभी न रखें। यह कोड नया database नहीं बनाता और मौजूदा डेटा नहीं हटाता।
