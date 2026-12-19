@@ -72,9 +72,8 @@ alter table public.plan_catalog enable row level security;
 alter table public.shop_subscriptions enable row level security;
 alter table public.business_verifications enable row level security;
 
-grant select on public.plan_catalog to authenticated;
-grant select on public.shop_subscriptions to authenticated;
-grant select on public.business_verifications to authenticated;
+revoke all privileges on table public.plan_catalog, public.shop_subscriptions, public.business_verifications from anon, authenticated;
+grant select on table public.plan_catalog, public.shop_subscriptions, public.business_verifications to authenticated;
 
 drop policy if exists plan_catalog_read_listed on public.plan_catalog;
 create policy plan_catalog_read_listed
