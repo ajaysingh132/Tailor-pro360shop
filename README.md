@@ -31,3 +31,14 @@
 
 ## वर्तमान सीमाएँ
 यह MVP है, पूर्ण production ERP नहीं। Inventory, BOM, batch production, payroll, विस्तृत accounting, GST billing, invoice/thermal printing, exports, backup/restore और offline write queue/sync अभी पूर्ण रूप से लागू नहीं हैं। Offline cache को offline data-entry/sync न समझें। विस्तृत सीमाएँ और परीक्षण शर्तें `docs/REPOSITORY_VERIFICATION.md` में हैं।
+
+
+## Android पर ऐप इंस्टॉल करना
+1. Android फोन में Chrome से https://ajaysingh132.github.io/Tailor-pro360shop/ खोलें।
+2. शीर्ष पर ऐप इंस्टॉल करें चुनें। यदि ब्राउज़र इंस्टॉल संकेत न दिखाए तो Chrome ⋮ → Install app / Add to Home screen चुनें।
+3. इंस्टॉल होने के बाद ऐप फोन के ऐप ड्रॉअर में दिखेगा।
+
+यह अभी installable PWA है, अलग APK/AAB पैकेज नहीं। Android APK/AAB के लिए Trusted Web Activity, Digital Asset Links और सुरक्षित signing key की अलग प्रक्रिया आवश्यक है।
+
+## Premium सेवा ढाँचा
+Premium सेवा केंद्र में OTP/KYC, GST, ऑनलाइन भुगतान, फैक्ट्री वर्कफ़्लो, QR/बारकोड, संदेश, रिपोर्ट, बैकअप और उन्नत HR मॉड्यूल सूचीबद्ध हैं। बाहरी प्रदाता API और संवेदनशील ऑपरेशनों का server-side enforcement पूरा होने तक इन्हें उपलब्ध/सक्रिय नहीं माना जाएगा। सदस्यता entitlement पढ़ने के लिए get_shop_entitlement RPC जोड़ा गया है।
