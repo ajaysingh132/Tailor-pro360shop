@@ -147,7 +147,7 @@ async function loadStorefrontOrders(){
  const labels={new:"नया",accepted:"ERP में दर्ज",in_progress:"कार्य जारी",ready:"तैयार",out_for_delivery:"डिलीवरी हेतु रवाना",completed:"पूर्ण",cancelled:"रद्द"};
  box.innerHTML='<div class="scroll"><table><thead><tr><th>ग्राहक</th><th>ऑर्डर</th><th>डिलीवरी</th><th>भुगतान</th><th>स्थिति</th><th>कार्य</th></tr></thead><tbody>'+r.data.map(o=>{
  const action=o.order_status==="new"?'<button type="button" data-store-accept="'+o.id+'">स्वीकार कर ERP ऑर्डर बनाएँ</button>':(o.erp_order_id?'<small>ERP ऑर्डर लिंक: '+esc(o.erp_order_id.slice(0,8))+'</small>':'');
- const statusOptions=Object.entries(labels).filter(([k])=>k!=="new"&&k!=="accepted");
+ const statusOptions=Object.entries(labels).filter(([k])=>k!=="new");
  const statusControl=o.order_status==="new"?'स्वीकृति आवश्यक':'<select data-store-status="'+o.id+'">'+statusOptions.map(([k,v])=>'<option value="'+k+'" '+(o.order_status===k?'selected':'')+'>'+v+'</option>').join('')+'</select><button type="button" data-store-save="'+o.id+'">स्थिति सहेजें</button>';
  return '<tr><td>'+esc(o.customer_name)+'<br>'+esc(o.customer_phone)+'</td><td>'+esc(o.item_description)+' × '+o.quantity+'</td><td>'+(o.delivery_method==="store_pickup"?"दुकान से प्राप्त":"होम डिलीवरी")+'<br>'+esc(o.delivery_address||"")+'<br>शुल्क ₹'+Number(o.delivery_fee||0)+'</td><td>'+(o.payment_method==="cash_on_delivery"?"डिलीवरी पर नकद":"दुकान पर")+'<br>'+esc(o.payment_status)+'</td><td>'+esc(labels[o.order_status]||o.order_status)+'</td><td>'+action+'<br>'+statusControl+'</td></tr>';
  }).join('')+'</tbody></table></div>';
