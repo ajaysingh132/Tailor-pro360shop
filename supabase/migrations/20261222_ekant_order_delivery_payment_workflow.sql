@@ -78,7 +78,7 @@ revoke all on function public.record_order_payment(uuid,numeric,text) from publi
 grant execute on function public.record_order_payment(uuid,numeric,text) to authenticated;
 
 create or replace function public.accept_storefront_order(p_storefront_order_id uuid)
-returns uuid language plpgsql security definer set search_path = ''
+returns uuid language plpgsql security invoker set search_path = ''
 as $function$
 declare
   v_request public.storefront_orders%rowtype;
