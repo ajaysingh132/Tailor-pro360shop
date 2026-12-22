@@ -140,6 +140,8 @@ async function loadPlatformAdmin(){
  $("platformAdminStats").innerHTML=stats.map(x=>'<div class="stat"><span class="muted">'+x[0]+'</span><b>'+x[1]+'</b></div>').join("");
  const rows=(d.shops||[]).map(s=>'<tr><td>'+esc(s.name||"—")+'</td><td>'+esc(s.business_type||"—")+'</td><td>'+esc(s.operating_mode||"—")+'</td><td>'+Number(s.members||0)+'</td><td>'+esc(String(s.plan_code||"—").toUpperCase())+'</td><td>'+esc(s.subscription_status||"सदस्यता नहीं")+'</td><td>'+esc(s.created_at?new Date(s.created_at).toLocaleDateString("hi-IN"):"—")+'</td></tr>');
  $("platformShopRows").innerHTML=table(["दुकान / फैक्ट्री","व्यवसाय प्रकार","मॉडल","सदस्य","प्लान","स्थिति","पंजीकरण"],rows);
+ await loadPlatformMedia();
+ $("platformLogoPreview").innerHTML='<img src="'+esc(platformPublicUrl("brand/logo"))+'?v='+Date.now()+'" alt="मुख्य लोगो" style="max-width:180px;max-height:120px;object-fit:contain" onerror="this.parentElement.textContent=\'अभी कोई मुख्य लोगो अपलोड नहीं है।\'">';
 }
 $("refreshPlatformAdmin").onclick=()=>loadPlatformAdmin().catch(e=>say(e.message,true));
 $("refreshPlatformMedia").onclick=()=>loadPlatformMedia().catch(e=>say(e.message,true));
