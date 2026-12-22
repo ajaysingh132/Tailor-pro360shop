@@ -13,7 +13,12 @@ body{background:radial-gradient(circle at 80% -10%,#e5edf2 0,transparent 32%),#f
 .pill{display:inline-flex;align-self:flex-start;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:800;background:#eef2f4;color:#4b6271}.pill.gold{background:#fff2d8;color:#79551c}
 @media(max-width:650px){.top .wrap{align-items:flex-start}.brandtitle{font-size:19px}.premium-grid{grid-template-columns:1fr 1fr}.premium-item{padding:12px;min-height:165px}.premium-item h4{font-size:14px}}
 @media(max-width:390px){.premium-grid{grid-template-columns:1fr}}
-</style></head><body><header class="top"><div class="wrap"><div class="brandline"><img class="brandmark" src="./icon.svg" alt="एकांत टेलर प्रो 360"><div><b class="brandtitle">एकांत टेलर प्रो 360</b><div class="brandtag">EKANT TAILOR PRO 360 • माप से निर्माण तक</div></div></div><div style="display:flex;align-items:center;gap:9px"><button id="installApp" type="button">ऐप इंस्टॉल करें</button><button id="logout" class="hide">लॉगआउट</button></div></div></header><main class="wrap"><div id="msg" class="alert hide"></div>
+.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.media-tile{border:1px solid #e1e8ec;border-radius:14px;padding:10px;min-width:0;background:#fbfdfe}
+.media-tile img,.media-tile video{width:100%;height:145px;object-fit:contain;background:#edf2f5;border-radius:9px}
+.media-tile .filename{font-size:12px;overflow-wrap:anywhere;margin:7px 0;color:#526674}
+.media-tile button{background:#fff0ed;color:#922;padding:8px 10px}
+</style></head><body><header class="top"><div class="wrap"><div class="brandline"><img id="brandLogo" class="brandmark" src="./icon.svg" alt="एकांत टेलर प्रो 360"><div><b class="brandtitle">एकांत टेलर प्रो 360</b><div class="brandtag">EKANT TAILOR PRO 360 • माप से निर्माण तक</div></div></div><div style="display:flex;align-items:center;gap:9px"><button id="installApp" type="button">ऐप इंस्टॉल करें</button><button id="logout" class="hide">लॉगआउट</button></div></div></header><main class="wrap"><div id="msg" class="alert hide"></div>
 <section id="auth" class="card" style="max-width:480px;margin:30px auto"><h2>व्यवसाय प्रबंधन</h2><div class="nav"><button id="loginTab" class="on">लॉगिन</button><button id="signupTab">नया खाता</button></div><form id="authForm" class="grid"><div id="nameWrap" class="field wide hide"><label>पूरा नाम</label><input id="fullName"></div><div class="field wide"><label>ईमेल</label><input id="email" type="email" required></div><div class="field wide"><label>पासवर्ड</label><input id="password" type="password" minlength="6" required></div><button class="primary">जारी रखें</button></form><button id="forgotPassword" type="button" style="margin-top:12px;background:transparent;color:#1e5268;text-decoration:underline;padding:8px 0">पासवर्ड भूल गए?</button><section id="passwordRecovery" class="hide" style="margin-top:16px;border-top:1px solid #e4ebef;padding-top:14px"><h3>नया पासवर्ड निर्धारित करें</h3><p class="muted">ईमेल में आए सुरक्षित लिंक से यहाँ लौटने के बाद नया पासवर्ड दर्ज करें।</p><form id="recoveryForm" class="grid"><div class="field wide"><label>नया पासवर्ड (कम से कम 8 अक्षर)</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required></div><div class="field wide"><label>नया पासवर्ड दोबारा लिखें</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div><button class="primary">पासवर्ड अपडेट करें</button></form></section></section>
 <section id="setup" class="card hide"><h2>व्यवसाय पंजीकरण</h2><form id="shopForm" class="grid"><div class="field wide"><label>दुकान / इकाई का नाम</label><input id="shopName" required></div><div class="field"><label>व्यवसाय का प्रकार</label><select id="bizType"><option value="tailoring_shop">टेलरिंग शॉप</option><option value="garment_factory">गारमेंट फैक्ट्री</option><option value="boutique">बुटीक</option><option value="uniform_unit">यूनिफॉर्म यूनिट</option><option value="other">अन्य</option></select></div><div class="field"><label>संचालन मॉडल</label><select id="bizMode"><option value="both">शॉप + फैक्ट्री</option><option value="tailoring_shop">केवल शॉप</option><option value="garment_factory">केवल फैक्ट्री</option></select></div><div class="field"><label>मालिक</label><input id="owner" required></div><div class="field"><label>मोबाइल</label><input id="phone" pattern="[0-9]{10}" required></div><div class="field"><label>जिला</label><input id="district" value="भोपाल"></div><div class="field wide"><label>पता</label><textarea id="address"></textarea></div><button class="primary">व्यवसाय बनाएँ</button></form></section>
 <section id="app" class="hide"><h2 id="welcome">डैशबोर्ड</h2><div id="shopTitle" class="muted"></div><nav class="nav" id="nav"><button class="on" data-p="home">अवलोकन</button><button data-p="customers">ग्राहक और नाप</button><button data-p="orders">ऑर्डर / उत्पादन</button><button data-p="payments">भुगतान</button><button data-p="inventory">स्टॉक / सामग्री</button><button data-p="team">कारीगर / वेतन</button><button data-p="finance">लेखांकन / आय-व्यय</button><button data-p="premium">Premium सेवाएँ</button><button data-p="verification">व्यवसाय सत्यापन</button><button data-p="storefront" id="storefrontTab" class="hide">Landing Page</button><button data-p="platformAdmin" class="hide" id="platformAdminTab">GBSBFORYOU एडमिन</button></nav>
@@ -74,6 +79,19 @@ body{background:radial-gradient(circle at 80% -10%,#e5edf2 0,transparent 32%),#f
 <div id="platformAdmin" class="hide">
  <div class="card premium-hero"><span class="pill gold">GBSBFORYOU • SUPER ADMIN</span><h2 style="color:white;margin:12px 0 6px">प्लेटफ़ॉर्म नियंत्रण केंद्र</h2><p style="color:#dce8ed;margin:0;line-height:1.6">यहाँ से सभी दुकानों और फैक्ट्रियों की सदस्यता व प्लेटफ़ॉर्म स्थिति का समेकित अवलोकन होगा। ग्राहक, नाप, ऑर्डर, भुगतान और दुकान के निजी रिकॉर्ड इस पैनल में उपलब्ध नहीं होंगे।</p></div>
  <div id="platformAdminStats" class="stats"></div>
+ <div class="card" id="platformMediaManager">
+  <h3>GBSBFORYOU लोगो एवं मीडिया प्रबंधन</h3>
+  <p class="muted">यह प्लेटफ़ॉर्म की अपनी ब्रांडिंग है। यहाँ अपलोड किया गया मुख्य लोगो ऐप के शीर्ष भाग में सभी खातों को दिखेगा। प्रचार मीडिया सार्वजनिक URL से देखा जा सकेगा; अपलोड, बदलाव और हटाने का अधिकार केवल Super Admin को होगा।</p>
+  <div class="grid">
+   <div class="field"><label for="platformLogoFile">मुख्य लोगो बदलें (PNG / JPG / WebP)</label><input id="platformLogoFile" type="file" accept="image/png,image/jpeg,image/webp"></div>
+   <div class="field" style="justify-content:end"><button id="uploadPlatformLogo" class="primary" type="button">मुख्य लोगो अपलोड / अपडेट करें</button></div>
+   <div class="field wide"><div id="platformLogoPreview" class="alert">वर्तमान लोगो का पूर्वावलोकन अपलोड के बाद यहाँ दिखेगा।</div></div>
+   <div class="field wide"><label for="platformMediaFile">पोस्टर / बैनर / फोटो / वीडियो चुनें</label><input id="platformMediaFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm"></div>
+   <div class="field wide"><button id="uploadPlatformMedia" class="primary" type="button">मीडिया लाइब्रेरी में अपलोड करें</button></div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px"><h3 style="margin:0">प्लेटफ़ॉर्म मीडिया लाइब्रेरी</h3><button id="refreshPlatformMedia" type="button">लाइब्रेरी रीफ्रेश करें</button></div>
+  <div id="platformMediaRows" class="media-grid" style="margin-top:12px"><p class="muted">मीडिया सूची लोड हो रही है।</p></div>
+ </div>
  <div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3 style="margin:0">पंजीकृत दुकानें और फैक्ट्रियाँ</h3><button id="refreshPlatformAdmin" type="button">रीफ्रेश करें</button></div><div id="platformShopRows" style="margin-top:12px"></div></div>
  <div class="card"><h3>सॉफ्टवेयर अपडेट नीति</h3><p class="muted">Super Admin द्वारा जारी ऐप अपडेट सभी उपयोगकर्ताओं को उपलब्ध होंगे। डेटाबेस में प्रत्येक दुकान का डेटा अलग shop_id और RLS सुरक्षा के अंतर्गत रहेगा। इस पैनल से किसी दुकान का व्यावसायिक डेटा संपादित नहीं किया जा सकता। कोड रिलीज़ GitHub के सुरक्षित maintainer access और deployment workflow से प्रकाशित होंगे।</p></div>
 </div></section><p class="muted" style="text-align:center">GBSBFORYOU Initiative • एकांत टेलर प्रो 360</p></main>
@@ -103,6 +121,19 @@ async function boot(){if(!user){view("auth");return}
  let today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"});["attDay","workDate","expenseDate"].forEach(id=>{if(!$(id).value)$(id).value=today});shop=await findShop();if(!shop){view("setup");$("owner").value=user.user_metadata?.full_name||"";return}view("app");$("nav").querySelector('[data-p="verification"]').classList.toggle("hide",!["owner","admin"].includes(memberRole));await load();if(["owner","admin"].includes(memberRole)){await loadVerification();await loadPremium();$("storefrontTab").classList.remove("hide");await loadStorefront()}else{entitlement={is_premium:false,status:"owner_admin_required",plan_code:null,features:{}};renderPremium()}}
 async function loadPremium(){const r=await db.rpc("get_shop_entitlement",{p_shop_id:shop.id});if(r.error)throw r.error;entitlement=r.data||{is_premium:false,status:"not_subscribed",plan_code:null,features:{}};renderPremium()}
 function renderPremium(){const box=$("premiumStatus");if(entitlement.is_premium){box.textContent="सदस्यता सक्रिय: "+String(entitlement.plan_code||"Premium").toUpperCase()+"। जिन सेवाओं के बाहरी API कनेक्शन लंबित हैं, वे कनेक्शन पूरा होने तक उपलब्ध नहीं होंगी।"}else if(entitlement.status==="owner_admin_required"){box.textContent="सदस्यता विवरण देखने और प्रबंधित करने के लिए दुकान के Owner/Admin खाते से लॉगिन करें।"}else{box.textContent="Premium सदस्यता अभी सक्रिय नहीं है। सभी उन्नत मॉड्यूल लॉक स्थिति में रहेंगे; मूल दुकान प्रबंधन उपलब्ध रहेगा।"}}
+function platformPublicUrl(path){return db.storage.from("platform-media").getPublicUrl(path).data.publicUrl}
+async function applyPlatformLogo(){const img=$("brandLogo");if(!img)return;img.onerror=()=>{img.onerror=null;img.src="./icon.svg"};img.src=platformPublicUrl("brand/logo")+"?v="+Date.now()}
+async function loadPlatformMedia(){
+ const r=await db.storage.from("platform-media").list("media",{limit:100,sortBy:{column:"created_at",order:"desc"}});
+ if(r.error)throw r.error;
+ const files=(r.data||[]).filter(x=>x.name&&x.id);
+ $("platformMediaRows").innerHTML=files.length?files.map(x=>{
+  const path="media/"+x.name,url=platformPublicUrl(path),mime=String(x.metadata?.mimetype||"");
+  const video=mime.startsWith("video/")||/\\.(mp4|webm)$/i.test(x.name);
+  const preview=video?'<video controls preload="metadata" src="'+esc(url)+'"></video>':'<img loading="lazy" src="'+esc(url)+'" alt="प्लेटफ़ॉर्म मीडिया">';
+  return '<div class="media-tile">'+preview+'<div class="filename">'+esc(x.name)+'</div><button type="button" data-platform-delete="'+esc(x.name)+'">हटाएँ</button></div>'
+ }).join(""):'<p class="muted">अभी मीडिया लाइब्रेरी खाली है।</p>';
+}
 async function loadPlatformAdmin(){
  const r=await db.rpc("get_platform_admin_overview");if(r.error)throw r.error;
  const d=r.data||{};const stats=[["कुल दुकानें / फैक्ट्रियाँ",d.shop_count||0],["कुल सदस्य",d.member_count||0],["सक्रिय Premium सदस्यताएँ",d.active_subscriptions||0],["लंबित व्यवसाय सत्यापन",d.pending_verifications||0]];
@@ -111,6 +142,26 @@ async function loadPlatformAdmin(){
  $("platformShopRows").innerHTML=table(["दुकान / फैक्ट्री","व्यवसाय प्रकार","मॉडल","सदस्य","प्लान","स्थिति","पंजीकरण"],rows);
 }
 $("refreshPlatformAdmin").onclick=()=>loadPlatformAdmin().catch(e=>say(e.message,true));
+$("refreshPlatformMedia").onclick=()=>loadPlatformMedia().catch(e=>say(e.message,true));
+$("uploadPlatformLogo").onclick=async()=>{
+ if(!isPlatformAdmin){say("यह सुविधा केवल Super Admin के लिए है।",true);return}
+ const file=$("platformLogoFile").files[0];if(!file){say("पहले लोगो फ़ाइल चुनें।",true);return}
+ if(!["image/png","image/jpeg","image/webp"].includes(file.type)||file.size>8*1024*1024){say("लोगो PNG, JPG या WebP में और 8 MB तक होना चाहिए।",true);return}
+ const b=$("uploadPlatformLogo");b.disabled=true;
+ try{const r=await db.storage.from("platform-media").upload("brand/logo",file,{contentType:file.type,upsert:true,cacheControl:"3600"});if(r.error)throw r.error;await applyPlatformLogo();$("platformLogoPreview").innerHTML='<img src="'+esc(platformPublicUrl("brand/logo"))+'?v='+Date.now()+'" alt="मुख्य लोगो" style="max-width:180px;max-height:120px;object-fit:contain">';$("platformLogoFile").value="";say("GBSBFORYOU का मुख्य लोगो अपडेट हुआ।")}
+ catch(e){say("लोगो अपलोड विफल: "+e.message,true)}finally{b.disabled=false}
+};
+$("uploadPlatformMedia").onclick=async()=>{
+ if(!isPlatformAdmin){say("यह सुविधा केवल Super Admin के लिए है।",true);return}
+ const file=$("platformMediaFile").files[0];if(!file){say("पहले फोटो, पोस्टर या वीडियो चुनें।",true);return}
+ const allowed=["image/png","image/jpeg","image/webp","image/gif","video/mp4","video/webm"];
+ if(!allowed.includes(file.type)||file.size>25*1024*1024){say("मान्य फोटो/वीडियो चुनें। अधिकतम आकार 25 MB है।",true);return}
+ const b=$("uploadPlatformMedia"),safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(-90),path="media/"+Date.now()+"-"+crypto.randomUUID()+"-"+safe;b.disabled=true;
+ try{const r=await db.storage.from("platform-media").upload(path,file,{contentType:file.type,upsert:false,cacheControl:"3600"});if(r.error)throw r.error;$("platformMediaFile").value="";await loadPlatformMedia();say("मीडिया लाइब्रेरी में फ़ाइल अपलोड हुई।")}
+ catch(e){say("मीडिया अपलोड विफल: "+e.message,true)}finally{b.disabled=false}
+};
+$("platformMediaRows").onclick=async e=>{const b=e.target.closest("[data-platform-delete]");if(!b)return;if(!isPlatformAdmin)return;if(!confirm("क्या इस मीडिया फ़ाइल को हटाना है?"))return;b.disabled=true;try{const r=await db.storage.from("platform-media").remove(["media/"+b.dataset.platformDelete]);if(r.error)throw r.error;await loadPlatformMedia();say("मीडिया फ़ाइल हटाई गई।")}catch(x){say(x.message,true);b.disabled=false}}
+;
 let installPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("installApp").textContent="इंस्टॉल करें"});$("installApp").onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;return}say("Chrome में ऊपर ⋮ मेन्यू खोलें और 'Install app' या 'Add to Home screen' चुनें।")};window.addEventListener("appinstalled",()=>say("TAILORPRO 360 आपके फोन में इंस्टॉल हो गया।"));
 function tab(m){authMode=m;$("loginTab").classList.toggle("on",m==="login");$("signupTab").classList.toggle("on",m==="signup");$("nameWrap").classList.toggle("hide",m!=="signup")}
 $("loginTab").onclick=()=>tab("login");$("signupTab").onclick=()=>tab("signup");
@@ -182,6 +233,7 @@ $("orderRows").onclick=async e=>{let b=e.target.closest("[data-next]");if(!b)ret
 $("nav").onclick=e=>{let b=e.target.closest("[data-p]");if(!b)return;document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x===b));["home","customers","orders","payments","inventory","team","finance","premium","verification","storefront","platformAdmin"].forEach(x=>$(x).classList.toggle("hide",x!==b.dataset.p))};
 let recoveryMode=location.search.includes("recovery=1")||location.search.includes("code=")||location.hash.includes("type=recovery")||location.hash.includes("access_token=");function showRecovery(){recoveryMode=true;view("auth");$("authForm").classList.add("hide");$("forgotPassword").classList.add("hide");$("loginTab").classList.add("hide");$("signupTab").classList.add("hide");$("passwordRecovery").classList.remove("hide");say("रीसेट लिंक सत्यापित हुआ। अब नया पासवर्ड निर्धारित करें।")}
 db.auth.onAuthStateChange((_e,s)=>{user=s?.user||null;if(_e==="PASSWORD_RECOVERY"||(_e==="SIGNED_IN"&&recoveryMode)){showRecovery();return}if(user)boot().catch(x=>say(x.message,true));else if(_e==="SIGNED_OUT"){recoveryMode=false;view("auth");$("authForm").classList.remove("hide");$("forgotPassword").classList.remove("hide");$("passwordRecovery").classList.add("hide");$("loginTab").classList.remove("hide");$("signupTab").classList.remove("hide")}});
+applyPlatformLogo();
 let {data:{session}}=await db.auth.getSession();user=session?.user||null;if(recoveryMode&&session){showRecovery()}else await boot().catch(e=>{view("auth");say(e.message,true)});
 if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script></body></html>
