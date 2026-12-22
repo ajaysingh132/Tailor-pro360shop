@@ -160,7 +160,7 @@ $("storefrontOrderRows").onclick=async e=>{
  try{
   if(accept){
    const r=await db.rpc("accept_storefront_order",{p_storefront_order_id:id});if(r.error)throw r.error;
-   await loadData();await loadStorefrontOrders();say("ग्राहक अनुरोध स्वीकार हुआ और ERP में नया ऑर्डर बन गया।");
+   await load();await loadStorefrontOrders();say("ग्राहक अनुरोध स्वीकार हुआ और ERP में नया ऑर्डर बन गया।");
   }else{
    const sel=$("storefrontOrderRows").querySelector('[data-store-status="'+id+'"]');
    const r=await db.from("storefront_orders").update({order_status:sel.value,updated_at:new Date().toISOString()}).eq("id",id).eq("shop_id",shop.id);
