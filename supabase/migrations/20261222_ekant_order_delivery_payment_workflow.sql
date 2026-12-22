@@ -77,6 +77,24 @@ $function$;
 revoke all on function public.record_order_payment(uuid,numeric,text) from public, anon;
 grant execute on function public.record_order_payment(uuid,numeric,text) to authenticated;
 
+create or replace function public.enforce_payment_not_over_total()
+returns trigger language plpgsql security invoker set search_path = ''
+as $function$
+declare total_due numeric; already_paid numeric;
+begin
+  if new.amount is null or new.amount <= 0 then raise exception 'भुगतान राशि शून्य से अधिक होनी चाहिए'; end if;
+  perform pg_advisory_xact_lock(hashtextextended(new.order_id::text,0));
+  select total into total_due from public.order_amounts where order_id=new.order_id and shop_id=new.shop_id;
+  if total_due is null then raise exception 'ऑर्डर की कुल कीमत उपलब्ध नहीं है'; end if;
+  select coalesce(sum(amount),0) into already_paid from public.payments where order_id=new.order_id and shop_id=new.shop_id;
+  if already_paid+new.amount>total_due then raise exception 'भुगतान शेष राशि से अधिक है। शेष राशि: ₹%',round(total_due-already_paid,2); end if;
+  return new;
+end
+$function$;
+drop trigger if exists payments_enforce_not_over_total on public.payments;
+create trigger payments_enforce_not_over_total before insert on public.payments
+for each row execute function public.enforce_payment_not_over_total();
+
 create or replace function public.accept_storefront_order(p_storefront_order_id uuid)
 returns uuid language plpgsql security invoker set search_path = ''
 as $function$
