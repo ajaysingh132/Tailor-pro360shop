@@ -213,7 +213,7 @@ $("verificationForm").onsubmit=e=>{e.preventDefault();run(e.currentTarget,async(
 })};
 async function loadStorefrontOrders(){
  const box=$("storefrontOrderRows");
- const r=await db.from("storefront_orders").select("id,erp_order_id,customer_name,customer_phone,delivery_method,delivery_address,item_description,quantity,payment_method,payment_status,order_status,delivery_fee,created_at").eq("shop_id",shop.id).order("created_at",{ascending:false}).limit(100);
+ const r=await db.from("storefront_orders").select("id,erp_order_id,customer_name,customer_phone,delivery_method,delivery_address,item_description,quantity,payment_method,payment_status,order_status,delivery_fee,measurement_data,created_at").eq("shop_id",shop.id).order("created_at",{ascending:false}).limit(100);
  if(r.error)throw r.error;
  if(!r.data.length){box.innerHTML='<p class="muted">अभी कोई ग्राहक ऑर्डर अनुरोध नहीं आया है।</p>';return}
  const labels={new:"नया",accepted:"ERP में दर्ज",in_progress:"कार्य जारी",ready:"तैयार",out_for_delivery:"डिलीवरी हेतु रवाना",completed:"पूर्ण",cancelled:"रद्द"};
@@ -221,7 +221,7 @@ async function loadStorefrontOrders(){
  const action=o.order_status==="new"?'<button type="button" data-store-accept="'+o.id+'">स्वीकार कर ERP ऑर्डर बनाएँ</button>':(o.erp_order_id?'<small>ERP ऑर्डर लिंक: '+esc(o.erp_order_id.slice(0,8))+'</small>':'');
  const statusOptions=Object.entries(labels).filter(([k])=>k!=="new");
  const statusControl=o.order_status==="new"?'स्वीकृति आवश्यक':'<select data-store-status="'+o.id+'">'+statusOptions.map(([k,v])=>'<option value="'+k+'" '+(o.order_status===k?'selected':'')+'>'+v+'</option>').join('')+'</select><button type="button" data-store-save="'+o.id+'">स्थिति सहेजें</button>';
- return '<tr><td>'+esc(o.customer_name)+'<br>'+esc(o.customer_phone)+'</td><td>'+esc(o.item_description)+' × '+o.quantity+'</td><td>'+(o.delivery_method==="store_pickup"?"दुकान से प्राप्त":"होम डिलीवरी")+'<br>'+esc(o.delivery_address||"")+'<br>शुल्क ₹'+Number(o.delivery_fee||0)+'</td><td>'+(o.payment_method==="cash_on_delivery"?"डिलीवरी पर नकद":"दुकान पर")+'<br>'+esc(o.payment_status)+'</td><td>'+esc(labels[o.order_status]||o.order_status)+'</td><td>'+action+'<br>'+statusControl+'</td></tr>';
+ const md=o.measurement_data;const measureHtml=md?'<details><summary>ग्राहक का नाप देखें</summary><small>'+esc(md.garment||"")+(md.unit==="inch"?" (इंच)":" (cm)")+'</small><br>'+Object.entries(md.values||{}).map(([k,v])=>'<small>'+esc(({length:"लंबाई",chest:"छाती",waist:"कमर",shoulder:"कंधा",sleeve:"आस्तीन",neck:"गला",hip:"हिप",thigh:"जांघ",knee:"घुटना",bottom:"मोहरी",inseam:"इनसीम",wrist:"कलाई"})[k]||k)+': '+esc(v)+'</small><br>').join("")+(md.note?'<small>निर्देश: '+esc(md.note)+'</small>':"")+'</details>':'<small class="muted">नाप नहीं दिया</small>';return '<tr><td>'+esc(o.customer_name)+'<br>'+esc(o.customer_phone)+'</td><td>'+esc(o.item_description)+' × '+o.quantity+'<br>'+measureHtml+'</td><td>'+(o.delivery_method==="store_pickup"?"दुकान से प्राप्त":"होम डिलीवरी")+'<br>'+esc(o.delivery_address||"")+'<br>शुल्क ₹'+Number(o.delivery_fee||0)+'</td><td>'+(o.payment_method==="cash_on_delivery"?"डिलीवरी पर नकद":"दुकान पर")+'<br>'+esc(o.payment_status)+'</td><td>'+esc(labels[o.order_status]||o.order_status)+'</td><td>'+action+'<br>'+statusControl+'</td></tr>';
  }).join('')+'</tbody></table></div>';
 }
 $("storefrontOrderRows").onclick=async e=>{
